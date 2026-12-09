@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="de">
 <head>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-tCoxM5IAhr9vVGGSMiPXtMChcKWmpdhY8Lt6j3V6jeE=' 'sha256-9wH5hd8YBLjDhKge5fVY+50+oXOLwlZW24N4iIhMh7A='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-eSmNytpESRYB1prJrh6EdR71tSR7eV/K4v6lLFuyY4c=' 'sha256-9wH5hd8YBLjDhKge5fVY+50+oXOLwlZW24N4iIhMh7A='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <script src="dienst-aus.3.js"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -3863,7 +3863,7 @@ if("serviceWorker" in navigator){
   });
 }
 
-const APP_VERSION = "v20261020a";
+const APP_VERSION = "v20261210a";
 // Abgeschaltete Funktionen: Ausrüstungs-Check und "Meine Stunden ansehen" (jetzt im Dienstplan-Portal). Auch im Server sind diese Aktionen entfernt.
 const FEATURE_EQUIP = false;
 const FEATURE_HOURS_VIEW = true;
@@ -5347,6 +5347,7 @@ function confirmIdentity(pin){
     const errorEl = document.getElementById("idError");
     const okBtn = document.getElementById("idOkBtn");
     const cancelBtn = document.getElementById("idCancelBtn");
+    let limitHit = false, limitName = "";
     setTimeout(()=> vornameEl.focus(), 50);
 
     function close(result){
@@ -5358,7 +5359,8 @@ function confirmIdentity(pin){
     cancelBtn.addEventListener("click", ()=> close(null));
     document.getElementById("idHelpBtn").addEventListener("click", ()=>{
       close(null);
-      openHelp("Ich kann mein Handy nicht einrichten (PIN " + pin + ").");
+      if(limitHit) openHelp("Ich kann mein Handy nicht einrichten (PIN " + pin + "). Es sind schon 2 Handys eingerichtet. Bitte entferne ein altes Handy.", limitName);
+      else openHelp("Ich kann mein Handy nicht einrichten (PIN " + pin + ").");
     });
 
     okBtn.addEventListener("click", async ()=>{
@@ -5400,6 +5402,11 @@ function confirmIdentity(pin){
         }
         errorEl.style.color = "#c0392b";
         errorEl.textContent = result.message || "Einrichtung fehlgeschlagen.";
+        if(result.code === "DEVICE_LIMIT"){
+          limitHit = true; limitName = vorname + " " + nachname;
+          const hb = document.getElementById("idHelpBtn");
+          if(hb){ hb.textContent = "📩 Admin benachrichtigen"; hb.style.fontSize = "14px"; hb.style.padding = "8px 0"; }
+        }
       }catch(err){
         errorEl.style.color = "#c0392b";
         errorEl.textContent = "Fehler: " + err.message;
@@ -7728,6 +7735,27 @@ timeSheetBack.addEventListener("click",(e)=>{ if(e.target===timeSheetBack) close
    dadurch dessen Verbindung zu updateTotal() ab. updateTotal() ist jetzt die
    einzige Stelle, die Gesamtstunden berechnet - wird u.a. von autoHours()
    nach jeder Änderung automatisch aufgerufen. */
+
+/* Tipp für iPhone-Nutzer: Safari löscht gespeicherte Daten nach 7 Tagen ohne Besuch. Als Home-Bildschirm-App bleibt das Handy dauerhaft verbunden. */
+(function iosHomeHint(){
+  try{
+    if(!/iPhone|iPad/.test(navigator.userAgent || "")) return;
+    if(window.navigator.standalone === true || (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches)) return;
+    if(!localStorage.getItem("sad_personal_pin") || localStorage.getItem("sad_ios_hint")) return;
+    const box = document.createElement("div");
+    box.setAttribute("role", "status");
+    box.style.cssText = "position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:9000;background:#3D3A87;color:#fff;border-radius:14px;padding:12px 14px;font:600 13px/1.4 system-ui,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.35);display:flex;gap:10px;align-items:flex-start;";
+    const t = document.createElement("div");
+    t.style.flex = "1";
+    t.textContent = "Tipp: Tippe unten auf Teilen und dann „Zum Home-Bildschirm“. Dann bleibt dein Handy dauerhaft verbunden und du musst nichts neu einrichten.";
+    const b = document.createElement("button");
+    b.type = "button"; b.textContent = "OK";
+    b.style.cssText = "border:0;border-radius:10px;padding:8px 14px;font:800 13px system-ui,sans-serif;background:#fff;color:#3D3A87;";
+    b.addEventListener("click", ()=>{ try{ localStorage.setItem("sad_ios_hint", "1"); }catch(e){} box.remove(); });
+    box.appendChild(t); box.appendChild(b);
+    setTimeout(()=>{ if(document.body) document.body.appendChild(box); }, 2500);
+  }catch(e){ /* Hinweis ist optional */ }
+})();
 </script>
 <script id="designAScript">
 /* Design A: Menü, Monatspfeile und Kennzahlen. Die vorhandenen Elemente und Funktionen bleiben unverändert. */
