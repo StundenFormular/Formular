@@ -1,8 +1,9 @@
 <!doctype html>
 <html lang="de">
 <head>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-eSmNytpESRYB1prJrh6EdR71tSR7eV/K4v6lLFuyY4c=' 'sha256-9wH5hd8YBLjDhKge5fVY+50+oXOLwlZW24N4iIhMh7A='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-XuVBu2MQG2iS8fFcftWYPHBnWODNox852bYdXECjzwE=' 'sha256-9wH5hd8YBLjDhKge5fVY+50+oXOLwlZW24N4iIhMh7A='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <script src="dienst-aus.3.js"></script>
+<script src="hinweis.1.js" defer></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Stundenformular</title>
@@ -3188,7 +3189,7 @@ body{background:#F4F5FB !important;color:#171A33}
 @media print{.aBar{display:none !important}}
 </style>
 
-<link rel="stylesheet" href="dp-app-neu.2.css">
+<link rel="stylesheet" href="dp-app-neu.3.css">
 </head>
 
 <body>
@@ -3863,7 +3864,7 @@ if("serviceWorker" in navigator){
   });
 }
 
-const APP_VERSION = "v20261210a";
+const APP_VERSION = "v20261213a";
 // Abgeschaltete Funktionen: Ausrüstungs-Check und "Meine Stunden ansehen" (jetzt im Dienstplan-Portal). Auch im Server sind diese Aktionen entfernt.
 const FEATURE_EQUIP = false;
 const FEATURE_HOURS_VIEW = true;

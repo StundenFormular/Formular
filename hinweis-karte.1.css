@@ -1,0 +1,31 @@
+/* Konsole → Wartung: Karte „Abschalt-Hinweis“ (Version 86) */
+.hk{margin:0 0 16px;padding:18px 20px;border-radius:16px;border:1px solid #e2e5ee;background:#fff;font:400 14px/1.5 Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#1c2340}
+.hk-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.hk h3{margin:0;font:800 17px/1.2 "Barlow Semi Condensed","Barlow SC",Inter,sans-serif;letter-spacing:.2px}
+.hk-chip{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700;background:#e3f6ec;color:#0f7a43}
+.hk-chip.off{background:#eef0f7;color:#5b6385}
+.hk p{margin:0 0 12px;color:#4a5273}
+.hk-sw{display:flex;align-items:center;gap:12px;margin:0 0 12px;cursor:pointer;font-weight:700}
+.hk-sw input{position:absolute;opacity:0;width:0;height:0}
+.hk-sw i{width:50px;height:28px;border-radius:99px;background:#c9cde0;position:relative;flex:none;transition:background .15s}
+.hk-sw i::after{content:"";position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:left .15s;box-shadow:0 1px 3px rgba(0,0,0,.25)}
+.hk-sw input:checked+i{background:#0F7A43}.hk-sw input:checked+i::after{left:25px}
+.hk-sw input:focus-visible+i{outline:3px solid #9db4ff}
+.hk label.hk-l{display:block;font-size:12px;color:#6b7390;font-weight:700;margin:12px 0 4px}
+.hk-in,.hk-ta{box-sizing:border-box;width:100%;padding:10px 12px;border:1px solid #c9cde0;border-radius:10px;font:500 15px/1.4 Inter,system-ui,sans-serif;color:#1c2340;background:#fff}
+.hk-ta{min-height:96px;resize:vertical}
+.hk-hint{font-size:12px;color:#6b7390;margin-top:4px}
+.hk-modes{display:flex;gap:8px;flex-wrap:wrap}
+.hk-mode{border:2px solid #e2e5ee;background:#eef0f7;border-radius:999px;padding:7px 14px;font:700 14px/1 Inter,system-ui,sans-serif;color:#1c2340;cursor:pointer}
+.hk-mode.on{border-color:#1B2A57;background:#fff}
+.hk-pv{border:2px dashed #cfd5e6;border-radius:14px;padding:12px;background:#fafbff;margin-top:6px}
+.hk-pvbar{background:#fde4e1;border:1px solid #e9a39b;color:#7a1a10;border-radius:12px;padding:9px 12px;font-size:14px}
+.hk-pvwin{background:#fff;border:1px solid #e2e5ee;border-radius:16px;padding:14px;max-width:360px;box-shadow:0 6px 20px rgba(20,30,70,.12)}
+.hk-pvwin h4{margin:6px 0 4px;font-size:17px}.hk-pvwin p{margin:0 0 8px;font-size:14px;white-space:pre-line}
+.hk-pvchip{display:flex;justify-content:space-between;background:#fde4e1;color:#b42318;border-radius:10px;padding:7px 10px;font-weight:800;font-size:14px;margin-bottom:8px}
+.hk-pvbtn{background:#1B2A57;color:#fff;border-radius:11px;padding:10px;text-align:center;font-weight:800}
+.hk-row{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap;align-items:center}
+.hk-btn{border:0;border-radius:12px;padding:11px 18px;font:700 14px/1 Inter,system-ui,sans-serif;cursor:pointer;background:#1B2A57;color:#fff}
+.hk-btn.ghost{background:#eef0f7;color:#1c2340}
+.hk-btn[disabled]{opacity:.55;cursor:default}
+.hk-msg{font-size:13px;color:#0f7a43;font-weight:700}.hk-msg.err{color:#b42318}
