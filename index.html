@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="de">
 <head>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-7Yazk5e2ZShVBhgTzKZVKFLHoer+7OJ4fLN/1klRAYk=' 'sha256-9wH5hd8YBLjDhKge5fVY+50+oXOLwlZW24N4iIhMh7A='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-1Ue1R0RdJi1VwOmTHapGB+Yzlu0GEXm1CcnKSGzgzZY=' 'sha256-9wH5hd8YBLjDhKge5fVY+50+oXOLwlZW24N4iIhMh7A='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://nominatim.openstreetmap.org; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <script src="dienst-aus.3.js"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -3865,7 +3865,7 @@ if("serviceWorker" in navigator){
 }
 
 const APP_VERSION = "v20261218a";
-// Gegen Ayris (früher Ausrüstungs-Check) läuft über ayris.2.js. FEATURE_EQUIP gehört zum alten Code und bleibt aus. Abgeschaltete Funktion: ehemals "Meine Stunden ansehen" (jetzt im Dienstplan-Portal). Auch im Server sind diese Aktionen entfernt.
+// Gegen Ayris (früher Ausrüstungs-Check) läuft über ayris.3.js. FEATURE_EQUIP gehört zum alten Code und bleibt aus. Abgeschaltete Funktion: ehemals "Meine Stunden ansehen" (jetzt im Dienstplan-Portal). Auch im Server sind diese Aktionen entfernt.
 const FEATURE_EQUIP = false;
 const FEATURE_HOURS_VIEW = true;
 document.getElementById("loginVersion").textContent = "Version " + APP_VERSION;
@@ -7987,6 +7987,6 @@ html.pSheetOpen,html.pSheetOpen body{overflow:hidden}
 .timeSheetFooter{border-top:0 !important;margin-top:6px !important;padding-top:0 !important}
 .timeSheetBtn{height:50px;padding:0 !important;border:0 !important;border-radius:16px !important;background:#EEEDFB !important;color:#3D3A87 !important;font-weight:800 !important}
 </style>
-<script src="ayris.2.js" defer></script>
+<script src="ayris.3.js" defer></script>
 </body>
 </html>
