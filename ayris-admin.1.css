@@ -1,0 +1,37 @@
+/* Gegen Ayris – Konsole (V90) */
+.ays{display:grid;gap:14px}
+.ays-card{background:#fff;border:1px solid #E3E7F1;border-radius:14px;padding:14px;box-shadow:0 6px 18px rgba(14,21,48,.06)}
+.ays-top{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.ays-top h3{margin:0 0 2px}
+.ays-sw{display:inline-flex;align-items:center;gap:10px;border:0;background:none;padding:0;cursor:pointer;font-weight:800}
+.ays-sw i{display:inline-block;width:48px;height:27px;border-radius:99px;background:#B7BFD3;position:relative;transition:background .15s}
+.ays-sw i::after{content:"";position:absolute;top:3px;left:3px;width:21px;height:21px;border-radius:50%;background:#fff;transition:left .15s}
+.ays-sw.on i{background:#1F9D5C}.ays-sw.on i::after{left:24px}
+.ays-sw:disabled{opacity:.6;cursor:progress}
+.ays-chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.ays-chip{border-radius:99px;padding:3px 11px;font-size:12px;font-weight:700}
+.ays-chip.ok{background:#DCF5E7;color:#0F7A43}.ays-chip.w{background:#FDECC0;color:#8A5A00}.ays-chip.no{background:#FBDAD6;color:#A3261B}
+.ays-off{background:#FFF3E0;border:1px solid #F1D38C;border-radius:12px;padding:10px 12px;font-weight:700;color:#6b4a00;margin-top:10px}
+.ays-miss summary{cursor:pointer;font-weight:800}
+.ays-miss .names{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.ays-miss .names span{background:#FDECC0;color:#8A5A00;border-radius:99px;padding:3px 10px;font-size:12px;font-weight:700}
+.ays-fl{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.ays-fl .on{background:#14224B;color:#fff}
+.ays-fl select{max-width:200px}
+.ays-day{font-weight:800;margin:6px 0 8px}.ays-day small{font-weight:400;color:#6B7390}
+.ays-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+.ays-th{position:relative;aspect-ratio:1;border:0;padding:0;border-radius:12px;overflow:hidden;background:#2c3556;cursor:pointer;text-align:left}
+.ays-th img{width:100%;height:100%;object-fit:cover;display:block}
+.ays-th .ph{display:flex;align-items:center;justify-content:center;height:100%;color:#cdd3ea;font-size:12px}
+.ays-th .cap{position:absolute;left:0;right:0;bottom:0;background:rgba(0,0,0,.65);color:#fff;font-size:11px;padding:5px 7px;line-height:1.25}
+.ays-th .cap b{display:block;font-size:12px}
+.ays-th.bad{outline:3px solid #D6392B;outline-offset:-3px}
+.ays-th .badge{position:absolute;top:6px;left:6px;background:#D6392B;color:#fff;border-radius:99px;font-size:10.5px;font-weight:800;padding:2px 8px}
+.ays-th .badge.w{background:#E0A100}
+.ays-more{font-size:13px;color:#6B7390;text-align:center;margin-top:8px}
+.ays-pic{width:100%;border-radius:12px;display:block;max-height:70vh;object-fit:contain;background:#0e1530}
+.ays-kv{display:grid;grid-template-columns:110px 1fr;gap:4px 10px;margin-top:10px;font-size:14px}
+.ays-kv dt{color:#6B7390}.ays-kv dd{margin:0;font-weight:700}
+.ays-links{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+/* Vorschaubild in der Glocke */
+.fitem .fthumb{width:40px;height:40px;border-radius:9px;object-fit:cover;flex:none}

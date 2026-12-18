@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="de">
 <head>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-XuVBu2MQG2iS8fFcftWYPHBnWODNox852bYdXECjzwE=' 'sha256-9wH5hd8YBLjDhKge5fVY+50+oXOLwlZW24N4iIhMh7A='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-S/ydma2hFDs1pPVQkUia4a0hwaUwI1+WeGpbmIUq/04=' 'sha256-9wH5hd8YBLjDhKge5fVY+50+oXOLwlZW24N4iIhMh7A='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <script src="dienst-aus.3.js"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -3189,6 +3189,7 @@ body{background:#F4F5FB !important;color:#171A33}
 </style>
 
 <link rel="stylesheet" href="dp-app-neu.3.css">
+<link rel="stylesheet" href="ayris.1.css">
 </head>
 
 <body>
@@ -3301,7 +3302,7 @@ body{background:#F4F5FB !important;color:#171A33}
 <div class="pinBack" id="chooserBack">
   <div class="pinCard">
     <div class="pinTitle">Was möchtest du tun?</div>
-    <p class="pinHint">Stundenformular wird einmal im Monat ausgefüllt, der Ausrüstungs-Check jeden Tag.</p>
+    <p class="pinHint">Stundenformular wird einmal im Monat ausgefüllt, Gegen Ayris jeden Tag.</p>
 
     <button class="chooserNew" id="chooserNewBtn" type="button" style="display:none;">
       <span class="chooserNewIcon">🆕</span>
@@ -3331,7 +3332,7 @@ body{background:#F4F5FB !important;color:#171A33}
       📋 Stundenformular<br><span style="font-weight:400; font-size:12px; opacity:.8;">Monatliche Zeiterfassung</span>
     </button>
     <button class="pinOk" id="chooserEquipBtn" type="button" style="display:none; width:100%; margin-bottom:10px; text-align:left; padding:16px;">
-      📷 Ausrüstungs-Check<br><span style="font-weight:400; font-size:12px; opacity:.8;" id="chooserEquipSub">Tägliche Foto-Kontrolle</span>
+      📷 Gegen Ayris<br><span style="font-weight:400; font-size:12px; opacity:.8;" id="chooserEquipSub">Tägliche Foto-Kontrolle</span>
     </button>
     <button class="pinOk" id="chooserHoursBtn" type="button" style="width:100%; text-align:left; padding:16px; position:relative;">
       🕒 Meine Stunden ansehen<br><span style="font-weight:400; font-size:12px; opacity:.8;">Korrigierte Stunden &amp; Nachrichten</span>
@@ -3863,8 +3864,8 @@ if("serviceWorker" in navigator){
   });
 }
 
-const APP_VERSION = "v20261213a";
-// Abgeschaltete Funktionen: Ausrüstungs-Check und "Meine Stunden ansehen" (jetzt im Dienstplan-Portal). Auch im Server sind diese Aktionen entfernt.
+const APP_VERSION = "v20261218a";
+// Gegen Ayris (früher Ausrüstungs-Check) läuft über ayris.1.js. FEATURE_EQUIP gehört zum alten Code und bleibt aus. Abgeschaltete Funktion: ehemals "Meine Stunden ansehen" (jetzt im Dienstplan-Portal). Auch im Server sind diese Aktionen entfernt.
 const FEATURE_EQUIP = false;
 const FEATURE_HOURS_VIEW = true;
 document.getElementById("loginVersion").textContent = "Version " + APP_VERSION;
@@ -5632,17 +5633,7 @@ function showChooser(){
   equipBack.style.display = "none";
   hoursBack.style.display = "none";
 
-  if(equipIsLocked()){
-    chooserEquipSub.textContent = "🔒 Wird bald freigeschaltet";
-    chooserEquipBtn.style.opacity = ".5";
-    chooserEquipBtn.style.cursor = "not-allowed";
-  }else{
-    chooserEquipSub.textContent = equipDoneToday()
-      ? "✔ heute bereits erledigt"
-      : "Tägliche Foto-Kontrolle";
-    chooserEquipBtn.style.opacity = "1";
-    chooserEquipBtn.style.cursor = "pointer";
-  }
+  if(window.Ayris){ window.Ayris.chooserUpdate(chooserEquipBtn); }
 
   updateChooserNewCard();
   if(localStorage.getItem("sad_personal_pin") && localStorage.getItem("sad_device_secret")){
@@ -6246,7 +6237,7 @@ function openEquipCheck(){
 }
 
 chooserFormularBtn.addEventListener("click", openStundenformular);
-chooserEquipBtn.addEventListener("click", openEquipCheck);
+chooserEquipBtn.addEventListener("click", function(){ if(window.Ayris) window.Ayris.open(); });
 
 function openMyHours(){
   if(!FEATURE_HOURS_VIEW) return;
@@ -7996,5 +7987,6 @@ html.pSheetOpen,html.pSheetOpen body{overflow:hidden}
 .timeSheetFooter{border-top:0 !important;margin-top:6px !important;padding-top:0 !important}
 .timeSheetBtn{height:50px;padding:0 !important;border:0 !important;border-radius:16px !important;background:#EEEDFB !important;color:#3D3A87 !important;font-weight:800 !important}
 </style>
+<script src="ayris.1.js" defer></script>
 </body>
 </html>
